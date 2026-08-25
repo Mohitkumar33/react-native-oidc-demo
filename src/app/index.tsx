@@ -1,98 +1,154 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 
 export default function HomeScreen() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const theme = useTheme();
+
   return (
-    <ThemedView style={styles.container}>
+    <ThemedView style={styles.screen}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+        <ScrollView contentContainerStyle={styles.scrollContent}>
+          <View style={styles.content}>
+            {isAuthenticated ? (
+              <>
+                <View style={styles.heading}>
+                  <View style={styles.status}>
+                    <View style={styles.statusDot} />
+                    <ThemedText style={styles.statusText}>Authenticated</ThemedText>
+                  </View>
+                  <ThemedText type="title" style={styles.title}>
+                    Welcome
+                  </ThemedText>
+                </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+                <View style={styles.actions}>
+                  <Pressable
+                    accessibilityRole="button"
+                    style={({ pressed }) => [styles.button, styles.primaryButton, pressed && styles.pressed]}>
+                    <ThemedText style={styles.primaryButtonText}>View Accounts</ThemedText>
+                  </Pressable>
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => setIsAuthenticated(false)}
+                    style={({ pressed }) => [
+                      styles.button,
+                      { borderColor: theme.backgroundSelected },
+                      pressed && styles.pressed,
+                    ]}>
+                    <ThemedText style={styles.buttonText}>Sign Out</ThemedText>
+                  </Pressable>
+                </View>
+              </>
+            ) : (
+              <>
+                <View style={styles.heading}>
+                  <ThemedText type="title" style={styles.title}>
+                    OIDC Demo
+                  </ThemedText>
+                  <ThemedText themeColor="textSecondary" style={styles.subtitle}>
+                    A mobile demo for exploring modern authentication flows.
+                  </ThemedText>
+                </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => setIsAuthenticated(true)}
+                  style={({ pressed }) => [styles.button, styles.primaryButton, pressed && styles.pressed]}>
+                  <ThemedText style={styles.primaryButtonText}>Sign in</ThemedText>
+                </Pressable>
+              </>
+            )}
+          </View>
+        </ScrollView>
       </SafeAreaView>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
   },
   safeArea: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
   },
-  heroSection: {
+  scrollContent: {
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    padding: Spacing.four,
+  },
+  content: {
+    width: '100%',
+    maxWidth: 440,
+    gap: 48,
+  },
+  heading: {
+    alignItems: 'flex-start',
+    gap: Spacing.three,
   },
   title: {
-    textAlign: 'center',
+    fontSize: 44,
+    lineHeight: 50,
   },
-  code: {
-    textTransform: 'uppercase',
+  subtitle: {
+    fontSize: 17,
+    lineHeight: 26,
+    fontWeight: '400',
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  status: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    borderRadius: 20,
+    backgroundColor: '#E4F6EF',
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+  },
+  statusDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: '#16845B',
+  },
+  statusText: {
+    color: '#16845B',
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '700',
+  },
+  actions: {
+    gap: 12,
+  },
+  button: {
+    minHeight: 52,
+    borderRadius: 14,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: Spacing.four,
+  },
+  primaryButton: {
+    backgroundColor: '#2457D6',
+    borderColor: '#2457D6',
+  },
+  primaryButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  buttonText: {
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  pressed: {
+    opacity: 0.78,
   },
 });
