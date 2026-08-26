@@ -7,10 +7,12 @@
     "icon": "./assets/images/icon.png",
     "scheme": "reactnativeoidcdemo",
     "userInterfaceStyle": "automatic",
+
     "ios": {
       "icon": "./assets/expo.icon",
       "bundleIdentifier": "com.anonymous.react-native-oidc-demo"
     },
+
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -21,10 +23,12 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.anonymous.reactnativeoidcdemo"
     },
+
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
+
     "plugins": [
       "expo-router",
       [
@@ -34,8 +38,18 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 29
+          }
+        }
+      ],
+      "./plugins/with-ping-redirect-scheme"
     ],
+
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
