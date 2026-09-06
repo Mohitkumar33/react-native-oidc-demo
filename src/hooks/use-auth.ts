@@ -27,6 +27,12 @@ export function useAuth() {
   };
 
   const signOut = async () => {
+    const user = await oidcWebClient.user();
+
+    if (user) {
+      await user.logout();
+    }
+
     setIsAuthenticated(false);
   };
 
