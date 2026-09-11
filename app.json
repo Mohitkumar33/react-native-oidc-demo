@@ -1,18 +1,16 @@
 {
   "expo": {
     "name": "react-native-oidc-demo",
-    "slug": "react-native-oidc-demo",
+    "slug": "mohit-kumar",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "reactnativeoidcdemo",
     "userInterfaceStyle": "automatic",
-
     "ios": {
       "icon": "./assets/expo.icon",
       "bundleIdentifier": "com.anonymous.react-native-oidc-demo"
     },
-
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -23,12 +21,10 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.anonymous.reactnativeoidcdemo"
     },
-
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
-
     "plugins": [
       "expo-router",
       [
@@ -49,10 +45,16 @@
       ],
       "./plugins/with-ping-redirect-scheme"
     ],
-
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "5e071f2f-aa43-4af0-ade2-a27346c8a8e4"
+      }
+    },
+    "owner": "mohitkumarins-team"
   }
 }
